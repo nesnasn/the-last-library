@@ -1,4 +1,6 @@
 import { useState } from 'react';
+// 1. Import your dynamic CommentSection component
+import CommentSection from './CommentSection';
 
 // Centralized mock data matching the "UI First" development plan
 const initialArtworks = [
@@ -66,44 +68,36 @@ export default function FanArtGallery({ bookId }) {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredArt.map((art) => (
-            <div key={art.id} className="border border-gold/10 bg-black/20 p-4 rounded group hover:border-gold/30 transition">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded bg-[#2C2118] mb-4">
-                <img 
-                  src={art.image} 
-                  alt={art.title} 
-                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition duration-500"
-                />
-              </div>
-              
-              <div className="flex justify-between items-start">
-                <div>
-                  <h4 className="font-display text-xl text-parchment">{art.title}</h4>
-                  <p className="font-caption text-xs text-gold/80">by {art.artist}</p>
+            <div key={art.id} className="border border-gold/10 bg-black/20 p-4 rounded group hover:border-gold/30 transition flex flex-col justify-between">
+              <div>
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded bg-[#2C2118] mb-4">
+                  <img 
+                    src={art.image} 
+                    alt={art.title} 
+                    className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition duration-500"
+                  />
                 </div>
                 
-                <button 
-                  onClick={() => handleLike(art.id)}
-                  className={`flex items-center gap-1 font-caption text-sm px-3 py-1 rounded transition ${
-                    art.hasLiked ? 'text-amber bg-amber/10' : 'text-[#EFE3C8]/60 hover:text-amber'
-                  }`}
-                >
-                  {art.hasLiked ? '❤️' : '🤍'} {art.likes}
-                </button>
+                <div className="flex justify-between items-start mb-4">
+                  <div>
+                    <h4 className="font-display text-xl text-parchment">{art.title}</h4>
+                    <p className="font-caption text-xs text-gold/80">by {art.artist}</p>
+                  </div>
+                  
+                  <button 
+                    onClick={() => handleLike(art.id)}
+                    className={`flex items-center gap-1 font-caption text-sm px-3 py-1 rounded transition ${
+                      art.hasLiked ? 'text-amber bg-amber/10' : 'text-[#EFE3C8]/60 hover:text-amber'
+                    }`}
+                  >
+                    {art.hasLiked ? '❤️' : '🤍'} {art.likes}
+                  </button>
+                </div>
               </div>
 
-              {/* Archived thoughts section */}
-              <div className="mt-4 pt-4 border-t border-[#EFE3C8]/5 space-y-2">
-                <h5 className="font-display text-xs tracking-wider text-gold/60 uppercase">Archived Thoughts</h5>
-                {art.comments.length === 0 ? (
-                  <p className="text-xs italic text-[#EFE3C8]/30">No reflections left here yet...</p>
-                ) : (
-                  art.comments.map(c => (
-                    <p key={c.id} className="text-xs font-caption leading-relaxed">
-                      <span className="text-gold mr-1">{c.user}:</span> {c.text}
-                    </p>
-                  ))
-                )}
-              </div>
+              {/* 2. Your custom dynamic CommentSection replaces the old static loop */}
+              <CommentSection artworkId={art.id} initialComments={art.comments} />
+              
             </div>
           ))}
         </div>
