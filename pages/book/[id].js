@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { books } from "../../lib/books";
@@ -7,19 +8,53 @@ export default function BookPage() {
   const router = useRouter();
   const { id } = router.query;
 
+  const [status, setStatus] = useState("");
 
-  if (!id) {
-    return <p>Loading...</p>;
-  }
-
-
+  // Find the book (will be undefined until id exists)
   const book = books.find((b) => b.id === Number(id));
 
+useEffect(() => {
+  if (!id) return;
 
-  if (!book) {
-    return <h1>Book not found.</h1>;
-  }
+  const saved =
+    JSON.parse(localStorage.getItem("readingStatus")) || {};
 
+  setStatus(saved[id] || "");
+}, [id]);
+
+function updateStatus(newStatus) {
+  if (!id) return;
+
+  const saved =
+    JSON.parse(localStorage.getItem("readingStatus")) || {};
+
+  saved[id] = newStatus;
+
+  localStorage.setItem(
+    "readingStatus",
+    JSON.stringify(saved)
+  );
+
+  setStatus(newStatus);
+}
+
+if (!id) {
+  return <p>Loading...</p>;
+}
+
+if (!book) {
+  return <h1>Book not found.</h1>;
+}
+
+const relatedBooks = books
+  .filter(
+    (b) =>
+      b.id !== book.id &&
+      b.genre &&
+      book.genre &&
+      b.genre.some((g) => book.genre.includes(g))
+  )
+  .slice(0, 3);
 
   return (
 
@@ -195,7 +230,62 @@ export default function BookPage() {
 
 
           </div>
+       <div
+  className="
+    flex
+    gap-4
+    mt-8
+    flex-wrap
+  "
+>
 
+  <button
+    onClick={() => updateStatus("Currently Reading")}
+    className={`
+      px-5
+      py-3
+      rounded-lg
+      transition
+      ${
+        status === "Currently Reading"
+          ? "bg-forest text-parchment"
+          : "border border-forest text-forest hover:bg-forest hover:text-parchment"
+      }
+    `}
+  >
+    📖 Currently Reading
+  </button>
+
+  <button
+    onClick={() => updateStatus("Want To Read")}
+    className={`
+      px-5
+      py-3
+      rounded-lg
+      transition
+      ${
+        status === "Want To Read"
+          ? "bg-amber-dark text-parchment"
+          : "border border-amber-dark text-amber-dark hover:bg-amber-dark hover:text-parchment"
+      }
+    `}
+  >
+    📚 Want To Read
+  </button>
+
+</div>
+
+{status && (
+  <p
+    className="
+      mt-5
+      italic
+      text-forest
+    "
+  >
+    Your reading status: <strong>{status}</strong>
+  </p>
+)}
 
         </div>
 
@@ -357,6 +447,102 @@ export default function BookPage() {
 
 
       </section>
+
+{/* Related Books */}
+
+<section
+  className="
+    max-w-6xl
+    mx-auto
+    px-8
+    pb-20
+  "
+>
+
+  <h2
+    className="
+      font-display
+      text-4xl
+      text-forest
+      mb-8
+    "
+  >
+    You May Also Enjoy
+  </h2>
+
+  <div
+    className="
+      grid
+      md:grid-cols-3
+      gap-8
+    "
+  >
+
+    {relatedBooks.map((related) => (
+
+      <Link
+        key={related.id}
+        href={`/book/${related.id}`}
+        className="
+          bg-parchment-light
+          rounded-xl
+          shadow-page
+          overflow-hidden
+          transition
+          hover:-translate-y-1
+          hover:shadow-2xl
+        "
+      >
+
+        <img
+          src={related.cover}
+          alt={related.title}
+          className="
+            h-72
+            w-full
+            object-cover
+          "
+        />
+
+        <div className="p-5">
+
+          <h3
+            className="
+              font-display
+              text-2xl
+              text-forest
+            "
+          >
+            {related.title}
+          </h3>
+
+          <p
+            className="
+              text-amber-dark
+              mb-3
+            "
+          >
+            {related.author}
+          </p>
+
+          <p
+            className="
+              text-sm
+              text-ink-light
+            "
+          >
+            {related.reason}
+          </p>
+
+        </div>
+
+      </Link>
+
+    ))}
+
+  </div>
+
+</section>
 
 
 
