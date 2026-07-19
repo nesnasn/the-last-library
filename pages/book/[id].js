@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { books } from "../../lib/books";
+import FanArtGallery from "../../components/FanArtGallery";
+import UploadFanArt from "../../components/UploadFanArt";
 
 export default function BookPage() {
 
@@ -544,7 +546,22 @@ const relatedBooks = books
 
 </section>
 
+{/* Fan Art */}
 
+<section
+  className="
+    max-w-6xl
+    mx-auto
+    px-8
+    pb-20
+  "
+>
+
+  <UploadFanArt bookId={String(book.id)} />
+
+  <FanArtGallery bookId={String(book.id)} />
+
+</section>
 
     </div>
 
