@@ -9,7 +9,7 @@ const initialArtworks = [
     bookId: "1", // Matches 'The Secret History'
     title: "The Lyceum at Midnight",
     artist: "EnchantedPainter",
-    image: "/covers/the-secret-history.jpg", // Reusing local covers as placeholders
+    image: "/covers/secret-history.jpg", // Reusing local covers as placeholders
     likes: 42,
     hasLiked: false,
     comments: [
@@ -22,7 +22,7 @@ const initialArtworks = [
     bookId: "5", // Matches 'The Night Circus'
     title: "Le Cirque des Rêves Entrance",
     artist: "MidnightSketcher",
-    image: "/covers/the-night-circus.jpg",
+    image: "/covers/night-circus.jpg",
     likes: 29,
     hasLiked: false,
     comments: []
@@ -34,7 +34,7 @@ export default function FanArtGallery({ bookId }) {
 
   // Filters artwork so it only shows creations for the specific book page opened
   const filteredArt = artworks.filter(art => art.bookId === bookId);
-
+  console.log(filteredArt);
   const handleLike = (id) => {
     setArtworks(artworks.map(art => {
       if (art.id === id) {

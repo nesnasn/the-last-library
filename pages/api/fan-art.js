@@ -5,7 +5,7 @@ let mockArtworks = [
     bookId: "1",
     title: "The Lyceum at Midnight",
     artist: "EnchantedPainter",
-    image: "/covers/the-secret-history.jpg",
+    image: "/covers/secret-history.jpg",
     likes: 42,
     comments: [{ id: 1, user: "AncientReader", text: "The candlelight shadows are flawless." }]
   }
@@ -34,7 +34,7 @@ export default function handler(req, res) {
         bookId: postBookId || "1",
         title,
         artist,
-        image: "/covers/the-secret-history.jpg", // default fallback placeholder image
+        image: "/covers/secret-history.jpg", // default fallback placeholder image
         likes: 0,
         comments: []
       };
