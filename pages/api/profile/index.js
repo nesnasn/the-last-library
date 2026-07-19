@@ -6,7 +6,7 @@ export default function handler(req, res) {
   if (req.method === "POST") {
     const {
       id,
-      genres,
+      shelves,
       mood,
       pace,
     } = req.body;
@@ -17,7 +17,7 @@ export default function handler(req, res) {
       VALUES (?, ?, ?, ?, ?)
     `).run(
       id,
-      JSON.stringify(genres),
+      JSON.stringify(shelves),
       mood,
       pace,
       new Date().toISOString()
