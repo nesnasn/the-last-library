@@ -1,89 +1,39 @@
-import { useState } from 'react';
-import EmotionTags from './EmotionTags';
+export default function ReflectionCard({ reflection }) {
+  const timeAgo = new Date(reflection.createdAt).toLocaleDateString();
 
-const EXPECTATIONS = ['Exceeded', 'Met', 'Fell Short'];
-
-export default function ReflectionForm({ bookId, onSubmit }) {
-  const [expectation, setExpectation] = useState('');
-  const [emotions, setEmotions] = useState([]);
-  const [text, setText] = useState('');
-
-  const toggleEmotion = (emotion) => {
-    setEmotions((prev) =>
-      prev.includes(emotion)
-        ? prev.filter((e) => e !== emotion)
-        : [...prev, emotion]
-    );
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!expectation) return;
-
-    const reflection = {
-      id: Date.now(),
-      bookId,
-      expectation,
-      emotions,
-      text,
-      createdAt: new Date().toISOString(),
-    };
-
-    onSubmit(reflection);
-
-    setExpectation('');
-    setEmotions([]);
-    setText('');
+  const expectationColor = {
+    Exceeded: 'text-[#1F3A2E]',
+    Met: 'text-[#C98A3B]',
+    'Fell Short': 'text-[#8B4A4A]',
   };
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-[#EFE3C8] border border-[#D4AF6A] rounded-lg p-6 space-y-5"
-    >
-      <div>
-        <p className="font-serif text-[#2C2118] mb-2">Did this story meet your expectations?</p>
-        <div className="flex gap-3">
-          {EXPECTATIONS.map((option) => (
-            <button
-              key={option}
-              type="button"
-              onClick={() => setExpectation(option)}
-              className={`px-4 py-2 rounded-full text-sm font-serif border-2 transition-all ${
-                expectation === option
-                  ? 'bg-[#C98A3B] text-[#2C2118] border-[#C98A3B]'
-                  : 'bg-transparent text-[#1F3A2E] border-[#1F3A2E]/40 hover:border-[#C98A3B]'
-              }`}
+    <div className="bg-white/40 border border-[#D4AF6A]/50 rounded-lg p-4">
+      <div className="flex justify-between items-center mb-2">
+        <span className={`font-serif font-bold text-sm ${expectationColor[reflection.expectation]}`}>
+          {reflection.expectation} Expectations
+        </span>
+        <span className="text-xs text-[#1F3A2E]/60">{timeAgo}</span>
+      </div>
+
+      {reflection.emotions?.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {reflection.emotions.map((emotion) => (
+            <span
+              key={emotion}
+              className="px-2 py-0.5 bg-[#1F3A2E]/10 text-[#1F3A2E] rounded-full text-xs font-serif"
             >
-              {option}
-            </button>
+              {emotion}
+            </span>
           ))}
         </div>
-      </div>
+      )}
 
-      <div>
-        <p className="font-serif text-[#2C2118] mb-2">How did it make you feel?</p>
-        <EmotionTags selected={emotions} onToggle={toggleEmotion} />
-      </div>
-
-      <div>
-        <p className="font-serif text-[#2C2118] mb-2">Written reflection (optional)</p>
-        <textarea
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="Share your thoughts about this story..."
-          rows={4}
-          className="w-full p-3 rounded border border-[#1F3A2E]/30 bg-white/50 text-[#2C2118] font-serif focus:outline-none focus:border-[#C98A3B]"
-        />
-      </div>
-
-      <button
-        type="submit"
-        disabled={!expectation}
-        className="px-6 py-2 bg-[#1F3A2E] text-[#EFE3C8] rounded-full font-serif disabled:opacity-40 hover:bg-[#2C2118] transition-colors"
-      >
-        Share Reflection
-      </button>
-    </form>
+      {reflection.text && (
+        <p className="text-[#2C2118] font-serif italic text-sm leading-relaxed">
+          "{reflection.text}"
+        </p>
+      )}
+    </div>
   );
 }
