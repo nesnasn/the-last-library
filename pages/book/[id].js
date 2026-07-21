@@ -4,6 +4,10 @@ import Link from "next/link";
 import { books } from "../../lib/books";
 import FanArtGallery from "../../components/FanArtGallery";
 import UploadFanArt from "../../components/UploadFanArt";
+import ReflectionForm from '../../components/ReflectionForm';
+import ReflectionCard from '../../components/ReflectionCard';
+import ThemeBackground from '../../components/ThemeBackground';
+import { getThemeForBook } from '../../lib/themes';
 
 export default function BookPage() {
 
@@ -14,6 +18,26 @@ export default function BookPage() {
 
   // Find the book (will be undefined until id exists)
   const book = books.find((b) => b.id === Number(id));
+  const theme = getThemeForBook(book);
+
+const [reflections, setReflections] = useState([]);
+
+useEffect(() => {
+  if (!book) return;
+  fetch(`/api/reflections?bookId=${book.id}`)
+    .then((res) => res.json())
+    .then(setReflections);
+}, [book]);
+
+const handleNewReflection = async (reflection) => {
+  const res = await fetch('/api/reflections', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(reflection),
+  });
+  const saved = await res.json();
+  setReflections((prev) => [saved, ...prev]);
+};
 
 useEffect(() => {
   if (!id) return;
@@ -60,7 +84,8 @@ const relatedBooks = books
 
   return (
 
-    <div className="min-h-screen bg-parchment">
+    <div className="min-h-screen">
+      <ThemeBackground theme={theme} />
 
 
       {/* Back Button */}
@@ -541,6 +566,57 @@ const relatedBooks = books
       </Link>
 
     ))}
+
+  </div>
+
+</section>
+{/* Reader Reflections */}
+
+<section
+  className="
+    max-w-4xl
+    mx-auto
+    px-8
+    pb-20
+  "
+>
+
+  <h2
+    className="
+      font-display
+      text-4xl
+      text-forest
+      mb-6
+    "
+  >
+    Reader Reflections
+  </h2>
+
+  <ReflectionForm
+    bookId={book.id}
+    onSubmit={handleNewReflection}
+  />
+
+  <div className="mt-8 space-y-4">
+
+    {reflections.length === 0 ? (
+
+      <p className="italic text-ink-light">
+        No reflections yet. Be the first to share.
+      </p>
+
+    ) : (
+
+      reflections.map((reflection) => (
+
+        <ReflectionCard
+          key={reflection.id}
+          reflection={reflection}
+        />
+
+      ))
+
+    )}
 
   </div>
 
