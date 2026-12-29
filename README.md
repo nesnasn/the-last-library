@@ -1,40 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 📚 The Last Library
 
-## Getting Started
+> *An immersive, magical book-discovery platform built around emotional resonance rather than star ratings.*
 
-First, run the development server:
+**The Last Library** is designed to feel like stepping into an enchanted, forgotten library rather than browsing a conventional book catalogue site. Instead of clinical SaaS dashboards and algorithmic feeds, every screen—from the animated wooden door on the landing page to the personalized shelf—reinforces a warm, candlelit, story-driven atmosphere.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Core Philosophy
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+- **Warm & Story-First:** Candlelit, calm, and elegant rather than clinical or data-driven.
+- **Conversational Onboarding:** A "Reading Portrait" experience instead of a traditional form.
+- **Emotional Resonance:** Reader reflections and expectation outcomes replace conventional star ratings.
+- **Living Shelf:** A personalized, evolving collection that adapts to the reader's preferences and mood.
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+---
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+## 🎨 Visual Identity
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Element | Choice |
+| :--- | :--- |
+| **Color Palette** | Parchment `#EFE3C8` · Ink `#2C2118` · Forest `#1F3A2E` · Amber `#C98A3B` · Gold `#D4AF6A` |
+| **Typography** | Cormorant Garamond, EB Garamond, Lora (serif, classical library feel) |
+| **Mood & Atmosphere** | Candlelight, antique wood, dust particles, soft shadows, gentle transitions |
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠️ Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+| Layer | Technology |
+| :--- | :--- |
+| **Framework** | Next.js 14 (Pages Router) |
+| **UI Library** | React 18 |
+| **Language** | JavaScript |
+| **Styling** | Tailwind CSS |
+| **Database** | SQLite (via `better-sqlite3`) |
+| **Backend** | Next.js API Routes |
+| **External Data** | Open Library API (book search & metadata) |
+| **Version Control** | Git + GitHub |
+| **Hosting** | Vercel (Hobby Tier) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🧭 User Flow
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+```text
+Landing Page (animated wooden door)
+        ↓
+Reading Portrait (conversational onboarding)
+        ↓
+Preferences Saved (localStorage → SQLite)
+        ↓
+Personalized Shelf (masonry grid)
+        ↓
+Book Detail Page (/book/[id])
+        ↓
+Reflections · Fan Art · Related Books · Recommendations
